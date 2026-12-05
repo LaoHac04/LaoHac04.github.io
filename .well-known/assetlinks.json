@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.wannaplay",
+      "sha256_cert_fingerprints": [
+        "3B:B1:C7:00:C5:9A:D6:27:B3:10:98:C0:01:ED:6C:45:88:0E:3C:21:0E:62:AD:CD:9C:66:B4:91:5B:D2:F3:F5"
+      ]
+    }
+  }
+]

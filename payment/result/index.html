@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WannaPlay - Đang quay lại ứng dụng</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0ea5e9;
+      --accent-bg: #e0f2fe;
+      --primary: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 20px; margin: 0 0 10px; }
+    p { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 0 0 14px; }
+    .meta {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 18px;
+      display: none;
+      text-align: left;
+      word-break: break-word;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge" aria-hidden="true">&#8635;</div>
+    <h1>Đang quay lại ứng dụng WannaPlay</h1>
+    <p>
+      Giao dịch vừa được chuyển hướng từ PayOS. Ứng dụng sẽ kiểm tra trực tiếp trạng thái
+      thanh toán thực tế từ máy chủ (webhook).
+    </p>
+    <div id="orderMeta" class="meta"></div>
+    <a id="openAppBtn" class="btn" href="intent://laohac04.github.io/payment/result/#Intent;scheme=https;package=com.example.wannaplay;end">
+      Mở ứng dụng WannaPlay
+    </a>
+    <p class="note">
+      Nếu ứng dụng không tự mở, hãy nhấn nút <strong>Mở ứng dụng WannaPlay</strong> ở trên hoặc mở lại
+      ứng dụng thủ công trên điện thoại (cần cài đặt WannaPlay trên Android).
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var search = window.location.search || "";
+      var btn = document.getElementById("openAppBtn");
+      if (btn) {
+        btn.href = "intent://laohac04.github.io/payment/result/" + search +
+          "#Intent;scheme=https;package=com.example.wannaplay;end";
+      }
+
+      var params = new URLSearchParams(search);
+      var orderCode = params.get("orderCode");
+      var status = params.get("status");
+      var meta = document.getElementById("orderMeta");
+      if (meta && (orderCode || status)) {
+        var lines = [];
+        if (orderCode) lines.push("Mã đơn PayOS: " + orderCode);
+        if (status) lines.push("Trạng thái tham chiếu từ URL: " + status + " (đang chờ xác minh từ máy chủ)");
+        meta.textContent = lines.join(" • ");
+        meta.style.display = "block";
+      }
+    })();
+  </script>
+</body>
+</html>
